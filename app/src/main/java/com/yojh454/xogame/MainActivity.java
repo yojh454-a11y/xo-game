@@ -69,14 +69,14 @@ public class MainActivity extends Activity {
     }
     private void play(int i) {
         if(gameOver || !playerTurn || board[i]!=' ') return;
-        move(i,'X'); if(finish()) return;
+        move(i,'X'); if(checkGameEnd()) return;
         playerTurn=false; status.setText("يفكر الكمبيوتر…");
         new android.os.Handler().postDelayed(()->{
-            int m=computerMove(); if(m>=0)move(m,'O'); finish(); playerTurn=true;
+            int m=computerMove(); if(m>=0)move(m,'O'); checkGameEnd(); playerTurn=true;
         },350);
     }
     private void move(int i,char c) { board[i]=c; cells[i].setText(String.valueOf(c)); cells[i].setTextColor(c=='X'?Color.rgb(25,115,190):Color.rgb(210,105,55)); }
-    private boolean finish() {
+    private boolean checkGameEnd() {
         char w=winner();
         if(w!=' ') {
             gameOver=true;
